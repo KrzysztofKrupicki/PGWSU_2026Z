@@ -104,3 +104,5 @@ ServerData
 
 # Auto-generated cache in Assets folder
 [Aa]ssets/[Ss]ceneDependencyCache*
+/RollABall/Assets/TextMesh Pro
+/RollABall/.vscode
