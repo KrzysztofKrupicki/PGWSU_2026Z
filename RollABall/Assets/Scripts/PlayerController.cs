@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
     private float movementX;
     private float movementY;
     public float speed = 0;
-    
+
     private int count;
 
     public TextMeshProUGUI countText;
