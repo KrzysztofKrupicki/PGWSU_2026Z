@@ -13,8 +13,20 @@ public class DamageZone : MonoBehaviour
 
     void OnDrawGizmos()
     {
+        // Rysujemy dokładnie obszar triggera, a nie stały sześcian 1x1x1
+        if (!TryGetComponent(out Collider col)) return;
+
         Gizmos.color = new Color(1, 0, 0, 0.4f);
-        Gizmos.matrix = transform.localToWorldMatrix;
-        Gizmos.DrawCube(Vector3.zero, Vector3.one);
+        if (col is BoxCollider box)
+        {
+            // Box obraca się razem z obiektem
+            Gizmos.matrix = transform.localToWorldMatrix;
+            Gizmos.DrawCube(box.center, box.size);
+        }
+        else
+        {
+            // Inne collidery (np. MeshCollider kolców) - prostopadłościan otaczający w świecie
+            Gizmos.DrawCube(col.bounds.center, col.bounds.size);
+        }
     }
 }
